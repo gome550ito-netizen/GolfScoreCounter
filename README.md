@@ -11,6 +11,29 @@ SwiftUI学習用として開発している個人向けゴルフスコア記録�
 - 大きなボタン
 - コースを歩きながら片手操作できること
 
+## Environment
+
+### Development Environment
+
+- macOS
+- Xcode 27
+- Swift 6
+- SwiftUI
+
+### Target Environment
+
+- iOS
+- iPhone 16e
+
+### Source Control
+
+- Git
+- GitHub
+
+### Test
+
+- Swift Testing
+
 ---
 
 ## 実装優先度
