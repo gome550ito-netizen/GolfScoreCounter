@@ -10,10 +10,36 @@ import Testing
 
 struct GolfScoreCounterTests {
 
-    @Test func example() async throws {
-        // Write your test here and use APIs like `#expect(...)` to check expected conditions.
-        // Swift Testing Documentation
-        // https://developer.apple.com/documentation/testing
+    @Test func addStrokeAddsOne() {
+        let vm = RoundViewModel()
+        vm.addStroke()
+
+        #expect(vm.holes[0].strokes == 1)
     }
 
+    @Test func nextHoleMovesToNextHole() {
+        let vm = RoundViewModel()
+        vm.nextHole()
+
+        #expect(vm.currentHoleIndex == 1)
+    }
+    
+    @Test func roundFinishesAtLastHole() {
+        let vm = RoundViewModel()
+        vm.currentHoleIndex = vm.holes.endIndex
+        vm.nextHole()
+
+        #expect(vm.isRoundFinished)
+    }
+    
+    @Test func resetRoundResetsState() {
+        let vm = RoundViewModel()
+        vm.addStroke()
+        vm.nextHole()
+        vm.resetRound()
+
+        #expect(vm.currentHoleIndex == 0)
+        #expect(vm.holes[0].strokes == 0)
+        #expect(vm.isRoundFinished == false)
+    }
 }
