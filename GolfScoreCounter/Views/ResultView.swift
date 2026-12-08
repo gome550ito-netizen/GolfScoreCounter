@@ -14,7 +14,7 @@ struct ResultView: View {
 
         NavigationStack {
 
-            List(vm.holes) { hole in
+            List(vm.playedHoles) { hole in
 
                 HStack {
 

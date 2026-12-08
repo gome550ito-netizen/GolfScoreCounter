@@ -10,6 +10,8 @@ struct HoleView: View {
 
     @ObservedObject var vm: RoundViewModel
 
+    @State private var showFinishAlert = false
+    
     var body: some View {
 
         VStack(spacing: 24) {
@@ -52,6 +54,24 @@ struct HoleView: View {
                 .font(.title2)
                 .frame(width: 250, height: 70)
                 .buttonStyle(.borderedProminent)
+            }
+            
+            Button("ラウンド終了") {
+                showFinishAlert = true
+            }
+            .font(.title2)
+            .frame(width: 250, height: 70)
+            .buttonStyle(.borderedProminent)
+            .tint(.red)
+            .alert("ラウンドを終了しますか？",
+                   isPresented: $showFinishAlert) {
+                Button("終了する") {
+                    vm.finishRound()
+                }
+                Button("キャンセル", role: .cancel) {
+                }
+            } message: {
+                Text("未プレーのホールがあっても結果画面へ移動します。")
             }
         }
         .padding()

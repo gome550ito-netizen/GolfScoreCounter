@@ -14,7 +14,7 @@ class RoundViewModel: ObservableObject {
     @Published var isRoundFinished = false
 
     init() {
-        holes = (1...9).map {
+        holes = (1...12).map {
             Hole(number: $0, par: 3)
         }
     }
@@ -42,6 +42,10 @@ class RoundViewModel: ObservableObject {
             isRoundFinished = true
         }
     }
+
+    func finishRound() {
+        isRoundFinished = true
+    }
     
     func resetRound() {
         holes = holes.map {
@@ -50,13 +54,17 @@ class RoundViewModel: ObservableObject {
         currentHoleIndex = 0
         isRoundFinished = false
     }
-
+    
+    var playedHoles: [Hole] {
+        holes.filter { $0.strokes > 0 }
+    }
+    
     var totalPar: Int {
-        holes.reduce(0) { $0 + $1.par }
+        playedHoles.reduce(0) { $0 + $1.par }
     }
 
     var totalStrokes: Int {
-        holes.reduce(0) { $0 + $1.strokes }
+        playedHoles.reduce(0) { $0 + $1.strokes }
     }
 
     var totalDiff: Int {
